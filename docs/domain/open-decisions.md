@@ -1,0 +1,11 @@
+# Decisiones abiertas
+- Semántica exacta de sustitución parcial, solicitudes en vuelo y revisiones concurrentes; transporte SSE/WebSocket/polling.
+- Selección de membresía elegible, compatibilidad, créditos futuros/restaurados vencidos, suspensión y reembolso.
+- Confirmación recurrente ante cambio de disponibilidad; cancelación tardía o por gimnasio; transferencia entre actividades.
+- Imputación de pagos, redondeo, sobrepagos, devoluciones, precios futuros y activación por pagos parciales.
+- Catálogo de permisos, perfiles aditivos, profesor principal pendiente, propiedad de Activity.
+- Consentimiento, privacidad, retención y normativa argentina aplicable a mediciones.
+- Integración Mercado Pago (cuenta propia, OAuth, Checkout Pro, webhooks, conciliación) no validada.
+- Nombre comercial, arquitectura definitiva, SLA, rendimiento, precios, trial y métricas piloto.
+- Validar reglas propuestas en business-rules.md; no tratarlas como aprobadas.
+- Revisar PRD reconstruido contra original y recuperar fuentes de mercado.

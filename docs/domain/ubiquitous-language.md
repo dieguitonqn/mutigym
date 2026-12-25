@@ -1,0 +1,26 @@
+# Ubiquitous Language
+- **Organization**: Gimnasio/tenant
+- **Branch**: Sede
+- **User**: Identidad global
+- **OrganizationMembership**: Afiliación a organización, no contrato comercial
+- **Member**: Alumno
+- **Trainer**: Profesor
+- **Activity**: Actividad/modalidad
+- **Exercise**: Ejercicio
+- **WorkoutTemplate**: Plantilla reutilizable
+- **TrainingPlan**: Rutina asignada
+- **TrainingPlanRevision**: Versión de rutina
+- **WorkoutSession**: Entrenamiento ejecutado
+- **ExercisePrescription**: Ejercicio prescrito con parámetros
+- **SetExecution**: Serie realizada
+- **BodyAssessment**: Evaluación corporal
+- **TimeSlot**: Ocurrencia concreta de turno
+- **Booking**: Reserva
+- **MembershipPlan**: Plan comercial
+- **Subscription**: Contrato alumno
+- **Entitlement**: Derecho de acceso
+- **Credit**: Unidad consumible
+- **Charge**: Obligación económica
+- **Payment**: Pago recibido
+- **PaymentAllocation**: Imputación a obligación
+- **FinancialAdjustment**: Descuento/bonificación/ajuste

@@ -1,0 +1,30 @@
+# Decisiones aprobadas por Product Owner
+- PD-001: Gimnasios mixtos
+- PD-002: Alumno registra entrenamiento y progreso
+- PD-003: Turnos configurables por gimnasio
+- PD-004: Asistencia segunda etapa
+- PD-005: Pagos manuales y Mercado Pago
+- PD-006: Logo y colores propios
+- PD-007: Preparar multisucursal, implementar después
+- PD-008: Alumno puede reprogramar
+- PD-009: Planes generales, específicos, limitados y combinados
+- PD-010: Política cuota vencida configurable
+- PD-011: Recurrencia configurable
+- PD-012: Lista de espera segunda etapa
+- PD-013: Solo entrenamientos planificados
+- PD-014: Alcance profesor configurable por permisos
+- PD-015: PWA instalable
+- PD-016: Notificaciones plataforma y correo
+- PD-017: Alta por personal, autorregistro con aprobación e invitación enlace/QR
+- PD-018: Mediciones corporales
+- PD-019: Perfiles flexibles mediante checkboxes
+- PD-020: Sustitución de ejercicios durante vigencia
+- PD-021: Solo personal autorizado registra mediciones
+- PD-022: Cambios de rutina inmediatos incluso durante sesión
+- PD-023: Crédito consumido al confirmar y restituido al cancelar a tiempo
+- PD-024: Alumno selecciona ocurrencias recurrentes ante conflictos
+- PD-025: Vencimiento configurable plan/gimnasio
+- PD-026: Pagos parciales, descuentos y bonificaciones
+- PD-027: Profesor principal y adicionales
+- PD-028: Una rutina vigente por modalidad
+- PD-029: Múltiples planes compatibles

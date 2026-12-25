@@ -1,0 +1,2 @@
+# Bounded Contexts — propuesta
+Core: Training Planning, Workout Tracking, Scheduling & Booking, Membership Management. Supporting: Member Management, Exercise Catalog, Body Assessment, Billing & Payments, Organization Management, Reporting. Generic: IAM, Notifications, Audit, Platform Billing. Cada contexto posee sus reglas y datos; Activity requiere definición de propietario antes de especificar dependencias. Platform Billing separado de pagos de alumnos.

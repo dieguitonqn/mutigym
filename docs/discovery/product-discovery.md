@@ -1,0 +1,2 @@
+# Descubrimiento
+Cliente inicial: gimnasios conocidos por el propietario del producto, sin sistema, planillas papel y Excel. Entrevistar dueños, profesores y alumnos; observar planificación, reservas, cobro, mediciones y permisos. Validar disposición a pagar, migración y adopción. No hay entrevistas documentadas aún. Diferenciación: soporte local y cercanía, experiencia deportiva y flexibilidad organizativa.
