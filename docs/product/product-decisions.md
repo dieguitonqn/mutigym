@@ -28,3 +28,30 @@
 - PD-027: Profesor principal y adicionales
 - PD-028: Una rutina vigente por modalidad
 - PD-029: Múltiples planes compatibles
+- PD-030: Toda organización se crea suspendida. El admin SaaS la activa cuando tiene nombre y al menos una Sede registrada; logo, colores y horarios no son prerrequisitos.
+- PD-031: Solo el admin SaaS puede suspender o activar una organización; al suspender debe registrar un motivo, se bloquea inmediatamente el acceso a todos sus usuarios y se revocan sus sesiones.
+- PD-032: La ubicación operativa se registra como agregado propio Sede, relacionado con la organización por organization_id; en MVP se registra una Sede.
+- PD-033: Se auditan creación, cambios, activación y suspensión de organizaciones y Sedes, cambios de datos personales y branding. La auditoría registra actor, tenant, recurso, acción, fecha y valores redactados; excluye contraseñas, tokens, secretos, contenido bancario y anotaciones personales. Se retiene mientras exista la organización y dos años después de su baja.
+- PD-034: El admin SaaS tiene acceso amplio a los datos y registros de las organizaciones, excepto datos bancarios y anotaciones personales, cuyo contenido solo puede consultar el usuario titular. El personal de la organización necesita permiso explícito para consultar auditoría. La auditoría no copia contenido bancario ni anotaciones personales.
+- PD-035: Toda ficha de alumno, profesor o personal requiere una cuenta registrada en Mutigym.
+- PD-036: El autorregistro crea una cuenta global sin afiliarla a ninguna organización; el personal de una organización la afilia después. Una invitación iniciada por personal de una organización lleva el contexto de esa organización.
+- PD-037: Desactivar o revocar la afiliación de una persona en una organización no desactiva su cuenta global ni sus afiliaciones en otras organizaciones; los perfiles de cada organización son independientes.
+- PD-038: Aceptar una invitación organizacional afilia directamente a la persona con la organización que la invitó.
+- PD-039: Solo el admin SaaS realiza el CRUD de organizaciones y Sedes. El dueño configura los ajustes del gimnasio, incluyendo branding y configuración de pagos/Mercado Pago.
+- PD-040: La afiliación de un alumno al gimnasio es distinta de su asignación a un profesor. Un profesor puede terminar la afiliación del alumno si tiene permiso y agregar/quitar su propia asignación docente; el dueño también puede terminar la afiliación.
+- PD-041: Revocar una afiliación la deja inactiva, no elimina el registro ni sus datos. Reactivarla reutiliza la misma afiliación y conserva reflejado el período inactivo.
+- PD-042: Si un profesor se asigna a un alumno que ya tiene profesor principal, su asignación es secundaria. Un profesor puede agregar/quitar su propia asignación; el dueño puede gestionar las asignaciones docentes de la organización.
+- PD-043: El dueño puede consultar la información de organización/Sedes necesaria y configurar los ajustes del gimnasio, pero no realiza el CRUD de organizaciones o Sedes, reservado al admin SaaS.
+- PD-044: Una persona puede tener perfiles independientes de alumno y de personal/profesor dentro de la misma organización.
+- PD-045: El autorregistro crea una cuenta global y una solicitud pendiente de afiliación a la organización elegida; hasta aprobación del personal no existe afiliación activa ni acceso al gimnasio.
+- PD-046: Al revocar la afiliación de un alumno se cancelan sus reservas futuras liberando cupos, se terminan sus suscripciones y créditos activos y se desactivan las rutinas vigentes sin eliminarlas. Las obligaciones impagas bloquean la reactivación de la afiliación y la morosidad debe mostrarse claramente. La suspensión temporal tiene reglas separadas en PD-049.
+- PD-047: El representante administra alumnos, horarios, pagos, personal y asignaciones dentro de la Sede que tiene asignada; el dueño puede administrar esas áreas en varias o todas las Sedes. El CRUD del registro Organization/Sede permanece exclusivo del admin SaaS (PD-039).
+- PD-048: Dueño/representante conserva capacidades administrativas protegidas no delegables y puede configurar sus propios permisos operativos; no puede quitarse las capacidades necesarias para administrar la organización ni delegar capacidades exclusivas de dueño/admin SaaS.
+- PD-049: La suspensión temporal de un alumno pausa el conteo de la membresía y permite iniciar sesión solo en modo lectura; no puede completar rutinas ni modificar datos.
+- PD-050: Si se rechaza o vence una solicitud de autorregistro correspondiente a una cuenta nueva sin otras afiliaciones, se elimina esa cuenta de la base de datos.
+- PD-051: La suspensión temporal aplica solo a la afiliación con un gimnasio. Cancela sus reservas futuras y libera cupos; pausa el conteo de la membresía y congela créditos (no se consumen ni vencen durante la suspensión). No afecta otras afiliaciones de la cuenta global.
+- PD-052: La terminación o eliminación de suscripciones y créditos vigentes no borra sus cargos, pagos ni movimientos históricos; la trazabilidad financiera se conserva para auditoría.
+- PD-053: El profesor es el actor principal para suspender/levantar la suspensión de una afiliación; el permiso puede delegarse al dueño, representante u otro personal autorizado.
+- PD-054: Al levantar la suspensión, el conteo de la membresía se reanuda automáticamente desde el tiempo restante.
+- PD-055: El profesor solo puede suspender a alumnos que tiene asignados como principal o secundario. Dueño/encargado puede suspender o revocar a cualquier alumno dentro de su alcance autorizado.
+- PD-056: El profesor también puede revocar afiliaciones de sus alumnos asignados como principal o secundario. El dueño puede suspender o revocar a cualquier alumno de la organización; el encargado, a cualquiera dentro de su alcance de Sede.

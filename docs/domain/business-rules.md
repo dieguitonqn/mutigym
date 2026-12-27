@@ -6,6 +6,22 @@
 - Solo personal autorizado registra mediciones; alumno consulta propias; comparar métodos y unidades compatibles.
 - Cupo no excedido; crédito consumido al confirmar, restitución si cancela a tiempo; reprogramación atómica; recurrencia con selección explícita y revalidación.
 - Planes múltiples compatibles; vencimiento configurable; descuentos y bonificaciones no son ingresos; conservar importe original, pagos parciales y trazabilidad.
+- La organización se crea suspendida. Solo el administrador SaaS puede activarla después de que tenga nombre y al menos una Sede registrada; logo, colores y horarios no bloquean activación (PD-030).
+- Solo el administrador SaaS puede suspender una organización; debe registrar un motivo. La suspensión bloquea inmediatamente a todos los usuarios de la organización y revoca sus sesiones (PD-031).
+- Los cambios sensibles se auditan, incluidos datos personales y branding, con actor, tenant, recurso, acción, fecha y valores redactados. Se excluyen contraseñas, tokens, secretos, contenido bancario y anotaciones personales (PD-033, PD-034).
+- El admin SaaS tiene acceso amplio a los datos y registros de las organizaciones. Los datos bancarios y las anotaciones personales solo son consultables por el usuario titular. El personal de la organización requiere permiso explícito para consultar auditoría (PD-034).
+- Los registros de auditoría se retienen mientras exista la organización y durante dos años después de su baja (PD-033).
+- La ubicación operativa se registra como agregado propio Sede, relacionado por organization_id; en MVP se registra una (PD-032). Horarios, actividades y reservas pertenecen a sus respectivos contextos.
+- Revocar una OrganizationMembership la deja inactiva, sin eliminar su registro ni los datos asociados; la reactivación reutiliza la misma afiliación y deja visible el período inactivo. Las consecuencias conocidas en reservas, membresía, créditos, cargos y rutinas se detallan en PD-046; expiración, reanudación y tratamiento de fallos siguen pendientes (PD-041).
+- Una identidad puede tener perfiles independientes de alumno y personal/profesor en la misma organización (PD-044).
+- Si un profesor se autoasigna a un alumno que ya tiene profesor principal, queda como profesor secundario. El profesor puede agregar/quitar su propia asignación y el dueño puede gestionar las asignaciones de toda la organización (PD-042).
+- El autorregistro puede crear una solicitud vinculada a una organización, pero no una afiliación activa ni acceso al gimnasio; personal de esa organización debe aprobarla (PD-045).
+- Al revocar una afiliación de alumno se cancelan reservas futuras y liberan cupos, terminan las suscripciones y créditos activos y se desactivan las rutinas vigentes sin eliminarlas. Las obligaciones impagas impiden reactivación y la morosidad debe mostrarse (PD-046).
+- La suspensión temporal aplica solo a una OrganizationMembership; permite iniciar sesión en modo lectura, pausa el conteo de membresía, congela créditos (sin consumo ni vencimiento), cancela/libera reservas futuras e impide completar rutinas o modificar datos. No equivale a revocar ni eliminar y no afecta afiliaciones en otros gimnasios (PD-049, PD-051).
+- El profesor es el actor principal para suspender/levantar la suspensión; el permiso puede delegarse al dueño, representante u otro personal autorizado (PD-053). Al levantarla, el conteo de membresía se reanuda automáticamente desde el tiempo restante (PD-054).
+- El profesor solo suspende, levanta la suspensión o revoca la afiliación de alumnos que tiene asignados como principal o secundario. El dueño puede suspender o revocar a cualquier alumno de la organización; el encargado, a cualquiera dentro de su alcance de Sede (PD-055, PD-056).
+- Terminar suscripciones o créditos activos no borra los registros históricos de cargos, pagos ni movimientos; se conservan para auditoría (PD-052).
+- El representante administra alumnos, horarios, pagos, personal y asignaciones dentro de su Sede asignada; el dueño puede administrar esas áreas en varias o todas las Sedes. El CRUD de los registros Organization/Sede es exclusivo del admin SaaS (PD-039, PD-047).
 ## Propuestas a validar
 - Reemplazar solo series pendientes durante sesión (ejemplo: 2/4 sentadilla hechas, 2 restantes prensa); completadas conservan prescripción original.
 - Control optimista de revisiones; rechazar operaciones obsoletas.

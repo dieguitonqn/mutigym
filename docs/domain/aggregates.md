@@ -1,7 +1,8 @@
 # Agregados candidatos
-- Organization: Settings, Branding; Branch separado; una sede MVP.
-- User, Session, OrganizationMembership, Role, Invitation; RolePermission y RoleAssignment.
-- Member, Trainer; TrainerAssignment histórico.
+- Organization: agregado que contiene identidad, estado y branding. Se crea suspendido y se activa por el administrador SaaS cuando tiene nombre y al menos una Sede registrada; logo, colores y horarios no son prerrequisitos. Solo el administrador SaaS puede activar/suspender; suspender requiere motivo y revoca sesiones de todos los usuarios de la organización.
+- Sede: agregado propio, con identidad de ubicación y organization_id; se registra una Sede operativa en MVP. El término ubicuo aprobado es “Sede” (PD-030–PD-032).
+- User, Session, OrganizationMembership, Role, Invitation; RolePermission y RoleAssignment. OrganizationMembership puede reactivarse conservando su período inactivo; perfiles de una afiliación pueden incluir fichas distintas de Member y Trainer.
+- Member, Trainer; TrainerAssignment histórico y separado de OrganizationMembership. Autoasignación a alumno con profesor principal existente crea asignación secundaria.
 - Exercise; WorkoutTemplate; TrainingPlan con TrainingPlanRevision, TrainingDay, TrainingBlock, ExercisePrescription.
 - WorkoutSession con ExerciseExecution y SetExecution; referencia a múltiples revisiones y elemento lógico estable.
 - BodyAssessment con MeasurementValue, MeasurementMethod; MeasurementType configurable.

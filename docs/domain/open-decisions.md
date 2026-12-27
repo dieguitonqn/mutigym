@@ -1,5 +1,6 @@
 # Decisiones abiertas
 - Semántica exacta de sustitución parcial, solicitudes en vuelo y revisiones concurrentes; transporte SSE/WebSocket/polling.
+- IAM: reactivación de rutinas; si primera autoasignación docente queda como principal; permisos para consultar todos los alumnos/cambiar profesor principal/quitar asignaciones de terceros; cantidad de representantes; asignación de permisos ordinarios; ajustes/credenciales de Mercado Pago. Definir garantías ante fallo parcial al aplicar suspensión o revocación en contextos asociados.
 - Selección de membresía elegible, compatibilidad, créditos futuros/restaurados vencidos, suspensión y reembolso.
 - Confirmación recurrente ante cambio de disponibilidad; cancelación tardía o por gimnasio; transferencia entre actividades.
 - Imputación de pagos, redondeo, sobrepagos, devoluciones, precios futuros y activación por pagos parciales.

@@ -1,8 +1,10 @@
 # Ubiquitous Language
 - **Organization**: Gimnasio/tenant
-- **Branch**: Sede
+- **Sede**: Ubicación operativa persistida como agregado propio y asociada a una organización por organization_id (PD-032).
 - **User**: Identidad global
 - **OrganizationMembership**: Afiliación a organización, no contrato comercial
+- **TrainerAssignment**: Asignación de un alumno a un profesor dentro de su afiliación al gimnasio; distinta de la OrganizationMembership (PD-040).
+- **Período inactivo de afiliación**: Intervalo durante el que OrganizationMembership no está activa y que se conserva al reactivarla (PD-041).
 - **Member**: Alumno
 - **Trainer**: Profesor
 - **Activity**: Actividad/modalidad

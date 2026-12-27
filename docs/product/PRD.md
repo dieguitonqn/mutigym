@@ -14,10 +14,10 @@ Validar pilotos y disposición a pagar; generar ingresos recurrentes y escalar n
 ### Organizaciones
 - ORG-001: Crear/configurar/administrar organización.
 - ORG-002: Aislamiento tenant.
-- ORG-003: Nombre/logo/colores.
+- ORG-003: Nombre/logo/colores. Los cambios de branding se auditan (PD-033).
 - ORG-004: Horarios/modalidades/reglas.
-- ORG-005: Activar/suspender.
-- ORG-006: Modelo preparado para sucursales, una sede MVP.
+- ORG-005: Toda organización se crea suspendida. El administrador SaaS puede configurarla y activarla cuando tiene nombre y al menos una Sede registrada; logo, colores y horarios no son prerrequisitos. Solo el administrador SaaS puede suspenderla; debe registrar un motivo. Suspender bloquea inmediatamente a todos sus usuarios y revoca sus sesiones (PD-030, PD-031).
+- ORG-006: Modelo preparado para sucursales, una Sede MVP. Cada Sede se registra como agregado propio relacionado con la organización por organization_id (PD-032).
 
 ### Usuarios
 - USR-001: Crear/editar/activar/desactivar.
@@ -27,25 +27,25 @@ Validar pilotos y disposición a pagar; generar ingresos recurrentes y escalar n
 - USR-005: Perfiles.
 - USR-006: Importación estructurada.
 - USR-007: Búsqueda/filtros.
-- USR-008: Identidad global con afiliaciones independientes.
+- USR-008: Identidad global con afiliaciones independientes. Toda ficha de alumno, profesor o personal requiere una cuenta registrada en Mutigym; autorregistro crea una solicitud pendiente, no afiliación ni acceso hasta aprobación. Desactivar una afiliación no afecta otras organizaciones. Una persona puede tener perfiles de alumno y personal/profesor independientes dentro de una organización (PD-035–PD-037, PD-044–PD-045).
 - USR-009: Alta por personal.
 - USR-010: Autorregistro con aprobación.
-- USR-011: Invitación enlace/QR.
+- USR-011: Invitación enlace/QR. La invitación iniciada por personal de una organización lleva su contexto; al aceptarla, la persona queda afiliada directamente a esa organización (PD-036, PD-038).
 - USR-012: Ciclo de vida de invitación.
 - USR-013: Modalidades de alta configurables.
-- USR-014: Profesor principal y adicionales.
+- USR-014: Profesor principal y adicionales. La asignación docente es distinta de la afiliación del alumno al gimnasio; si ya existe un profesor principal, una nueva autoasignación del profesor es secundaria. El profesor puede agregar/quitar su propia asignación; el dueño puede gestionar todas. El profesor puede, con permiso, terminar la afiliación del alumno y el dueño también (PD-040, PD-042).
 - USR-015: Historial de asignaciones.
 
 ### Autorización
 - IAM-001: Perfiles predefinidos.
-- IAM-002: Perfiles personalizados.
-- IAM-003: Selección granular mediante checkboxes.
-- IAM-004: Asignación a personal.
-- IAM-005: Alcance alumnos asignados o todos según permiso.
+- IAM-002: Perfiles personalizados. Dueño/representante conserva capacidades administrativas protegidas y configura sus permisos operativos desde su panel (PD-048).
+- IAM-003: Selección granular mediante checkboxes; capacidades protegidas de dueño/admin SaaS no son delegables ni removibles por configuración operativa (PD-048).
+- IAM-004: Asignación de perfiles y permisos al personal. El permiso para suspender/levantar afiliaciones puede asignarse al profesor, dueño, representante u otro personal autorizado (PD-053).
+- IAM-005: Alcance de alumnos según permisos. El profesor solo puede suspender o revocar afiliaciones de alumnos asignados como principales o secundarios. El dueño puede suspender o revocar a cualquier alumno de la organización; el encargado, a cualquiera dentro de su alcance de Sede (PD-055, PD-056).
 - IAM-006: Separar lectura/creación/edición/anulación/administración.
 - IAM-007: Separar permisos deportivos/administrativos/económicos/seguridad.
 - IAM-008: Control UI y backend.
-- IAM-009: Auditar cambios.
+- IAM-009: Auditar cambios, incluidos cambios sensibles de datos personales e información de branding (PD-033). No registrar en la auditoría el contenido de datos bancarios ni anotaciones personales; solo el usuario titular puede consultarlos (PD-034).
 - IAM-010: Impedir escalamiento.
 - IAM-011: Proteger capacidades exclusivas dueño/plataforma.
 - IAM-012: Cambios efectivos sin nuevo login.
@@ -264,6 +264,16 @@ Validar pilotos y disposición a pagar; generar ingresos recurrentes y escalar n
 
 ## Reglas transversales
 Aislamiento por organización, autorización por recurso y alcance, denegación por defecto, no escalamiento. Alta de identidad no activa membresía comercial ni concede administración. Plantillas no modifican automáticamente rutinas asignadas. Revisiones inmediatas preservan registros anteriores y sesiones finalizadas. No entrenamiento libre. Comparar métricas compatibles. Mediciones independientes de rutinas, no diagnóstico. Reprogramación atómica conserva reserva original si falla; evitar sobrecupos y doble consumo. Reservas no equivalen a asistencia. Pagos verificados, idempotentes y auditables, no borrar registros financieros; descuentos/bonificaciones no son ingresos. No datos corporales sensibles en correo. Cada gimnasio recibiría fondos en su propia cuenta MP (propuesta pendiente de validación).
+Aclaración de privacidad aprobada: el admin SaaS tiene acceso amplio a los datos y registros de las organizaciones, excepto datos bancarios y anotaciones personales, cuyo contenido solo consulta el usuario titular. Los registros de auditoría no duplican ese contenido (PD-034).
+Aclaración de ownership: el admin SaaS es responsable del CRUD de organizaciones y Sedes; el dueño configura ajustes del gimnasio, incluido branding y configuración de pagos/Mercado Pago (PD-039). La afiliación de un alumno al gimnasio y su asignación a profesores son operaciones distintas (PD-040).
+Aclaración de ciclo de vida: revocar una afiliación la inactiva sin borrar el registro ni sus datos; reactivarla reutiliza la afiliación y conserva el período inactivo (PD-041).
+Aclaración de revocación de afiliación: se cancelan y liberan reservas futuras; las suscripciones y créditos activos terminan; las rutinas vigentes se desactivan sin borrarse. Los cargos impagos bloquean la reactivación y se muestran como morosidad (PD-046).
+Aclaración de alcance por sede: representante administra alumnos, horarios, pagos, personal y asignaciones dentro de la Sede que tiene asignada; dueño puede administrar esas áreas en varias o todas las Sedes. El CRUD del registro Organization/Sede es exclusivo del admin SaaS (PD-039, PD-047).
+Aclaración de permisos del dueño: dueño/representante conserva capacidades administrativas protegidas, puede configurar sus permisos operativos y no puede delegar capacidades exclusivas de dueño/admin SaaS (PD-048).
+Aclaración de suspensión temporal: aplica a una afiliación por gimnasio, permite iniciar sesión solo en modo lectura, pausa el conteo de membresía, congela créditos, cancela/libera reservas futuras e impide completar rutinas o modificar datos; otras afiliaciones no se afectan (PD-049, PD-051).
+Aclaración de autoridad y reanudación: el profesor puede suspender/levantar la suspensión o revocar afiliaciones solo de alumnos asignados como principales o secundarios; dueño puede suspender/revocar a cualquier alumno de la organización y encargado dentro de su alcance de Sede. Al levantar una suspensión, se reanuda automáticamente el conteo desde el tiempo restante (PD-053–PD-056).
+Aclaración de solicitudes rechazadas/vencidas: eliminar de la base la cuenta nueva asociada si no tiene otras afiliaciones (PD-050).
+Aclaración financiera: terminar suscripciones/créditos vigentes no elimina cargos, pagos ni movimientos históricos; se conserva la trazabilidad financiera (PD-052).
 ## Requisitos no funcionales
 Seguridad multi-tenant, sesiones revocables, mínimo privilegio, auditoría, protección de credenciales, cifrado en tránsito, backups y restauración probada, pruebas cross-tenant, privacidad y retención. UX responsive mobile-first alumno, escritorio/tablet personal, PWA, accesibilidad, pocas interacciones, cambios concurrentes claros. Integridad transaccional, validación de unidades, errores y fallas externas, idempotencia. Modularidad, configuración, actualizaciones centralizadas, observabilidad y automatización. Importación/exportación según permisos y portabilidad.
 ## Fuera de alcance MVP
